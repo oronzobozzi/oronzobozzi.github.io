@@ -11,6 +11,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Oronzo Bozzi – Engineering portfolio">
 <meta property="og:description" content="Engineering portfolio of Oronzo Bozzi, MSc student in Aerospace Engineering: CFD, aerodynamics, CAD and FEM projects.">
+<meta property="og:url" content="https://oronzobozzi.github.io/">
+<meta property="og:image" content="https://oronzobozzi.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oronzo Bozzi, MSc student in Aerospace Engineering: five engineering projects">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://oronzobozzi.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -144,13 +151,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .lang-switch button[aria-pressed="true"] { background: var(--blue); color: var(--surface); }
 .lang-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 /* Anchored sections stop below the bar; the sidebar sticks below it too. */
-section[id] { scroll-margin-top: calc(var(--bar-h) + 24px + env(safe-area-inset-top, 0px)); }
+section[id], .tl > li[id] { scroll-margin-top: calc(var(--bar-h) + 24px + env(safe-area-inset-top, 0px)); }
 .side-in { top: calc(var(--bar-h) + 28px + env(safe-area-inset-top, 0px)); }
 .layout { min-height: calc(100vh - var(--bar-h)); }
 /* Project card head: text beside its animation */
 .card-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 230px); gap: 18px; align-items: center; margin-bottom: 14px; }
 .card-head h3 { margin-top: 2px; }
 .card-head .meta { margin-bottom: 0; }
+/* CV download and external links */
+.cv-row { border-style: solid; color: var(--ink); }
+a.btn { display: inline-block; text-decoration: none; }
+a.ext { color: var(--blue); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+a.ext:hover { text-decoration: underline; }
+a.ext::after { content: " ↗"; font-weight: 400; }
+.side-li { font-size: .92rem; margin-top: -6px; }
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
 .contact-grid .panel p { margin: 0; }
@@ -259,6 +273,7 @@ button[disabled] { opacity: 0.5; cursor: not-allowed; }
   <img src="img/photo_portrait.jpg" alt="Portrait of Oronzo Bozzi" data-alt-en="Portrait of Oronzo Bozzi" data-alt-it="Ritratto di Oronzo Bozzi">
   <div><h1>Oronzo Bozzi</h1><p class="role"><span data-l="en">MSc student in Aerospace Engineering</span><span data-l="it" lang="it">Studente magistrale in Ingegneria Aerospaziale</span></p><p class="loc"><span data-l="en">Grumo Appula (Bari), Italy</span><span data-l="it" lang="it">Grumo Appula (Bari), Italia</span></p></div>
   <div class="email-row"><span class="email">bozzi770@gmail.com</span><button type="button" class="btn copy-btn"><span data-l="en">Copy email</span><span data-l="it" lang="it">Copia email</span></button><span class="copied" aria-live="polite"></span></div>
+  <a class="side-li ext" href="https://www.linkedin.com/in/oronzo-bozzi/" target="_blank" rel="noopener">LinkedIn · oronzo-bozzi</a>
   <ul class="chips" aria-label="Areas of interest" data-aria-en="Areas of interest" data-aria-it="Aree di interesse"><li><span data-l="en">Aerospace propulsion</span><span data-l="it" lang="it">Propulsione aerospaziale</span></li><li><span data-l="en">Fluid dynamics</span><span data-l="it" lang="it">Fluidodinamica</span></li><li>CFD</li><li><span data-l="en">FEM analysis</span><span data-l="it" lang="it">Analisi FEM</span></li><li>Python</li></ul>
 </div></aside>
 <main class="main">
@@ -320,9 +335,10 @@ button[disabled] { opacity: 0.5; cursor: not-allowed; }
     <div class="panel"><h3><span data-l="en">Education</span><span data-l="it" lang="it">Formazione</span></h3><ol class="edu"><li><span class="when"><span data-l="en">2025 – present</span><span data-l="it" lang="it">2025 – in corso</span></span><span class="t"><span data-l="en">MSc in Aerospace Engineering, Aeronautics Design track</span><span data-l="it" lang="it">Laurea Magistrale in Ingegneria Aerospaziale, percorso Aeronautics Design</span></span><span class="w">Università del Salento, Lecce · <span data-l="en">Programme taught in English · expected graduation 03/2028</span><span data-l="it" lang="it">Corso tenuto in inglese · laurea prevista a 03/2028</span></span></li><li><span class="when">2020 – 2025</span><span class="t"><span data-l="en">BSc in Mechanical Engineering</span><span data-l="it" lang="it">Laurea Triennale in Ingegneria Meccanica</span></span><span class="w">Politecnico di Bari · <span data-l="en">Thesis: static design and FEM-based fatigue assessment of a general aviation wing</span><span data-l="it" lang="it">Tesi: progettazione statica e verifica a fatica con FEM dell&#x27;ala di un velivolo dell&#x27;aviazione generale</span></span></li><li><span class="when">2015 – 2020</span><span class="t"><span data-l="en">Scientific high-school diploma</span><span data-l="it" lang="it">Diploma di liceo scientifico</span></span><span class="w">Liceo Scientifico “Enrico Fermi”, Bari · <span data-l="en">Final mark 100/100</span><span data-l="it" lang="it">Voto finale 100/100</span></span></li></ol></div>
     <div class="panel"><h3><span data-l="en">Languages</span><span data-l="it" lang="it">Lingue</span></h3><div class="kv"><div><span class="k"><span data-l="en">Italian</span><span data-l="it" lang="it">Italiano</span></span><span class="v"><span data-l="en">Mother tongue</span><span data-l="it" lang="it">Madrelingua</span></span></div><div><span class="k"><span data-l="en">English</span><span data-l="it" lang="it">Inglese</span></span><span class="v"><span data-l="en">B2 · Cambridge English: First (FCE), 2019 · MSc taught in English</span><span data-l="it" lang="it">B2 · Cambridge English: First (FCE), 2019 · Laurea magistrale in inglese</span></span></div><div><span class="k"><span data-l="en">French</span><span data-l="it" lang="it">Francese</span></span><span class="v">A2</span></div></div></div>
     <div class="panel" style="grid-column:1/-1"><h3><span data-l="en">Tools and methods</span><span data-l="it" lang="it">Strumenti e metodi</span></h3><div class="kv"><div><span class="k">CFD</span><span class="v"><span data-l="en">ANSYS Workbench / Fluent: DesignModeler geometry, Fluent Meshing (Poly-Hexcore), steady compressible RANS, UDF boundary conditions</span><span data-l="it" lang="it">ANSYS Workbench / Fluent: geometria in DesignModeler, Fluent Meshing (Poly-Hexcore), simulazioni RANS stazionarie comprimibili, condizioni al contorno con UDF</span></span></div><div><span class="k">FEM</span><span class="v"><span data-l="en">Autodesk Inventor stress analysis: static analyses of a wing structure and a transmission shaft</span><span data-l="it" lang="it">Analisi delle tensioni in Autodesk Inventor: analisi statiche della struttura di un&#x27;ala e di un albero di trasmissione</span></span></div><div><span class="k">CAD</span><span class="v"><span data-l="en">CATIA V5 (Part Design, Generative Shape Design, Assembly Design, Drafting with GD&amp;T); Autodesk Inventor; AutoCAD</span><span data-l="it" lang="it">CATIA V5 (Part Design, Generative Shape Design, Assembly Design, Drafting con GD&amp;T); Autodesk Inventor; AutoCAD</span></span></div><div><span class="k"><span data-l="en">Programming</span><span data-l="it" lang="it">Programmazione</span></span><span class="v"><span data-l="en">Python (NumPy, SciPy, Matplotlib) for numerical methods; MATLAB at a basic level</span><span data-l="it" lang="it">Python (NumPy, SciPy, Matplotlib) per i metodi numerici; MATLAB a livello base</span></span></div><div><span class="k">Office</span><span class="v"><span data-l="en">Microsoft Excel, Word and PowerPoint</span><span data-l="it" lang="it">Microsoft Excel, Word e PowerPoint</span></span></div></div></div></div></section>
-  <section id="cv"><h2>Curriculum vitae</h2><div class="cv-row"><p><span data-l="en">A PDF version of my CV will be available here.</span><span data-l="it" lang="it">Qui sarà disponibile la versione PDF del mio CV.</span></p><button type="button" class="btn" disabled><span data-l="en">Download CV (PDF)</span><span data-l="it" lang="it">Scarica il CV (PDF)</span></button></div></section>
+  <section id="cv"><h2>Curriculum vitae</h2><div class="cv-row"><p><span data-l="en">My CV in PDF: two A4 pages.</span><span data-l="it" lang="it">Il mio CV in PDF: due pagine A4.</span></p><a class="btn" href="cv/Oronzo_Bozzi_CV.pdf" download="Oronzo_Bozzi_CV.pdf"><span data-l="en">Download CV (PDF)</span><span data-l="it" lang="it">Scarica il CV (PDF)</span></a></div></section>
   <section id="contact"><h2><span data-l="en">Contact</span><span data-l="it" lang="it">Contatti</span></h2><div class="contact-grid">
     <div class="panel"><h3>Email</h3><div class="email-row"><span class="email">bozzi770@gmail.com</span><button type="button" class="btn copy-btn"><span data-l="en">Copy email</span><span data-l="it" lang="it">Copia email</span></button><span class="copied" aria-live="polite"></span></div></div>
+    <div class="panel"><h3>LinkedIn</h3><p><a class="ext" href="https://www.linkedin.com/in/oronzo-bozzi/" target="_blank" rel="noopener">linkedin.com/in/oronzo-bozzi</a></p></div>
     <div class="panel"><h3><span data-l="en">Location</span><span data-l="it" lang="it">Località</span></h3><p><span data-l="en">Grumo Appula (Bari), Italy</span><span data-l="it" lang="it">Grumo Appula (Bari), Italia</span></p></div></div></section>
   <footer class="foot"><span data-l="en">© 2026 Oronzo Bozzi · Figures from my course reports, drawings and BSc thesis.</span><span data-l="it" lang="it">© 2026 Oronzo Bozzi · Figure tratte dalle mie relazioni d&#x27;esame, dalle tavole e dalla tesi triennale.</span></footer>
 </main></div>
