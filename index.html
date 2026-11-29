@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oronzo Bozzi – Engineering portfolio</title>
+<meta name="description" content="Engineering portfolio of Oronzo Bozzi, MSc student in Aerospace Engineering: CFD, aerodynamics, CAD and FEM projects.">
+<meta name="author" content="Oronzo Bozzi">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16283f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oronzo Bozzi – Engineering portfolio">
+<meta property="og:description" content="Engineering portfolio of Oronzo Bozzi, MSc student in Aerospace Engineering: CFD, aerodynamics, CAD and FEM projects.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/source-sans-3.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/poppins-600.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-500.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-600.woff") format("woff"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/poppins-700.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/source-sans-3.woff") format("woff"); font-weight: 200 900; font-style: normal; font-display: swap; }
+:root { color-scheme: light; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* Layout: sticky profile sidebar beside a project timeline. Muted sky palette; each project carries its discipline colour. */
+:root {
+  --bg: #f6fafd;        /* page ground, near white */
+  --side: #e5f0f9;      /* celeste sidebar */
+  --surface: #ffffff;
+  --ink: #1d2b3e;       /* text */
+  --muted: #5d6b7d;
+  --line: #d6e4f0;
+  --blue: #2e5a8a;      /* primary: links, buttons, key numbers */
+  --azure: #5e9ed6;
+  --cfd: #5e9ed6;       /* azzurro */
+  --aero: #2e5a8a;      /* blu */
+  --cad: #d4b04a;       /* giallo, muted */
+  --fem: #d98a4c;       /* arancione, muted */
+  --mech: #c25e57;      /* rosso, muted */
+  --plate: #ffffff;
+  --display: "Poppins", system-ui, sans-serif; --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a28; --side: #13233a; --surface: #16283f; --ink: #e3ecf6; --muted: #9db0c6; --line: #263c58;
+  --blue: #86b9e6; --azure: #7db4e3; --cfd: #7db4e3; --aero: #7f9fd1; --cad: #e0c46a; --fem: #e8a46a; --mech: #d9827b; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f1a28; --side: #13233a; --surface: #16283f; --ink: #e3ecf6; --muted: #9db0c6; --line: #263c58;
+  --blue: #86b9e6; --azure: #7db4e3; --cfd: #7db4e3; --aero: #7f9fd1; --cad: #e0c46a; --fem: #e8a46a; --mech: #d9827b; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+p { margin: 0 0 1em; }
+a { color: var(--blue); }
+.layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--side); border-right: 1px solid var(--line); padding-block: 36px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: 28px; }
+.side-in { position: sticky; top: calc(36px + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; gap: 16px; }
+.side img { width: 100%; max-width: 250px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; display: block; border: 4px solid var(--surface); }
+.side h1 { font-size: 1.8rem; font-weight: 600; color: var(--ink); }
+.side .role { color: var(--blue); font-weight: 600; margin: 2px 0 0; }
+.side .loc { color: var(--muted); font-size: .92rem; margin: 0; }
+.side nav { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--line); padding-top: 12px; }
+.side nav a { color: var(--ink); text-decoration: none; padding: 5px 0; font-weight: 600; }
+.side nav a:hover { color: var(--blue); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.chips li { font-size: .78rem; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.side .email-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+.side .email { font-size: .92rem; font-weight: 600; }
+.main { padding-block: 44px 24px; padding-left: 48px; padding-right: max(40px, env(safe-area-inset-right, 0px)); min-width: 0; }
+.main > section { max-width: 860px; margin-bottom: 56px; }
+.main h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: 18px; color: var(--ink); }
+.lead { font-size: 1.2rem; line-height: 1.55; }
+.ph { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 20px; margin-bottom: 18px; }
+.ph h2 { margin: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; padding: 0; margin: 0; font-size: .82rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--d); display: inline-block; flex: none; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 26px; border-left: 2px solid var(--line); }
+.tl > li { position: relative; margin-bottom: 30px; }
+.tl > li::before { content: ""; position: absolute; left: -34px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--d); box-shadow: 0 0 0 4px var(--bg); }
+.when { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .04em; margin-bottom: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--d); border-radius: 14px; padding: 22px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+       background: color-mix(in srgb, var(--d) 18%, var(--surface)); border-radius: 999px; padding: 2px 10px; margin-bottom: 8px; }
+.card h3 { font-size: 1.25rem; font-weight: 600; }
+.card .meta { font-size: .88rem; color: var(--muted); margin: 6px 0 12px; }
+.card .role { font-size: .95rem; background: var(--side); border-radius: 10px; padding: 10px 14px; }
+.card .role b { color: var(--blue); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 6px 0 4px; }
+.stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.num { display: block; font-family: var(--display); font-weight: 600; font-size: 1.3rem; color: var(--blue); }
+.desc { font-size: .8rem; color: var(--muted); line-height: 1.35; display: block; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.fg { margin: 0; min-width: 0; }
+.fg .figbtn { background: var(--plate); border: 1px solid var(--line); border-radius: 10px; aspect-ratio: 16 / 10; display: flex; align-items: center; justify-content: center; padding: 8px; overflow: hidden; }
+.fg .figbtn img { max-height: 100%; object-fit: contain; }
+figcaption { font-size: .78rem; color: var(--muted); margin-top: 5px; line-height: 1.35; } figcaption b { color: var(--blue); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.panel h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 10px; }
+.edu { list-style: none; margin: 0; padding: 0; } .edu li { display: flex; flex-direction: column; padding-bottom: 12px; }
+.edu .when { margin: 0; color: var(--blue); } .edu .t { font-weight: 700; } .edu .w { font-size: .9rem; color: var(--muted); }
+.kv > div { padding: 8px 0; border-top: 1px solid var(--line); } .kv > div:first-child { border-top: 0; padding-top: 0; }
+.kv .k { font-weight: 700; display: block; } .kv .v { font-size: .92rem; color: var(--muted); }
+.btn { font: inherit; font-weight: 600; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 0; background: var(--blue); color: var(--surface); cursor: pointer; }
+.btn:hover:not([disabled]) { filter: brightness(1.1); }
+.copied { color: var(--muted); font-size: .85rem; }
+.cv-row { background: var(--surface); border: 1px dashed var(--line); border-radius: 14px; padding: 20px; color: var(--muted); }
+.foot { color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); padding-top: 18px; max-width: 860px; }
+@media (max-width: 920px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .side { border-right: 0; border-bottom: 1px solid var(--line); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px; }
+  .side-in { position: static; }
+  .side img { max-width: 200px; }
+  .main { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+@media (max-width: 560px) { .stats, .two { grid-template-columns: minmax(0, 1fr); } .tl { padding-left: 18px; } .tl > li::before { left: -26px; } .card { padding: 16px; } }
+
+:root { --bar-h: 54px; --sidebar: #f5e4d3; --sidebar-line: #e8cfb8; }  /* sidebar: light, muted orange */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sidebar: #2b231d; --sidebar-line: #47392e; } }
+:root[data-theme="dark"] { --sidebar: #2b231d; --sidebar-line: #47392e; }
+.side { background: var(--sidebar); border-right-color: var(--sidebar-line); }
+.side .chips li { border-color: var(--sidebar-line); }
+@media (max-width: 920px) { .side { border-bottom-color: var(--sidebar-line); } }
+:root[data-lang="it"] [data-l="en"], :root:not([data-lang="it"]) [data-l="it"] { display: none !important; }
+/* Top bar: thin, full width, always visible. The band above it (phone notch) gets the same ground. */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 30; }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-in { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+             padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+.topnav { position: relative; flex: 0 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.topnav::-webkit-scrollbar { display: none; }
+.topnav a { flex: none; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.topnav a:hover { color: var(--blue); }
+.topnav a[aria-current="true"] { background: color-mix(in srgb, var(--blue) 14%, var(--surface)); color: var(--blue); }
+.topnav a:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.lang-switch.in-side { display: none; }
+.lang-switch { flex: none; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); padding: 3px; gap: 2px; }
+.lang-switch button { font: inherit; font-size: .8rem; font-weight: 700; letter-spacing: .06em; border: 0; border-radius: 999px; padding: 4px 12px; background: transparent; color: var(--muted); cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--blue); color: var(--surface); }
+.lang-switch button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+/* Anchored sections stop below the bar; the sidebar sticks below it too. */
+section[id] { scroll-margin-top: calc(var(--bar-h) + 24px + env(safe-area-inset-top, 0px)); }
+.side-in { top: calc(var(--bar-h) + 28px + env(safe-area-inset-top, 0px)); }
+.layout { min-height: calc(100vh - var(--bar-h)); }
+/* Project card head: text beside its animation */
+.card-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 230px); gap: 18px; align-items: center; margin-bottom: 14px; }
+.card-head h3 { margin-top: 2px; }
+.card-head .meta { margin-bottom: 0; }
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.contact-grid .panel p { margin: 0; }
+.contact-grid .email { font-weight: 600; }
+@media (max-width: 920px) {
+  .topbar-in { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+}
+@media (max-width: 560px) {
+  :root { --bar-h: 50px; }
+  .lang-switch.in-bar { display: none; }
+  .lang-switch.in-side { display: inline-flex; align-self: flex-start; }
+  .topnav { flex: 1; gap: 0; justify-content: space-between; }
+  .topnav a { font-size: .86rem; padding: 6px 8px; }
+  .card-head { grid-template-columns: minmax(0, 1fr); }
+  .card-head .anim { order: -1; }
+}
+
+.anim { width: 100%; max-width: 100%; aspect-ratio: 2 / 1; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+        background: color-mix(in srgb, var(--d) 9%, var(--surface)); }
+.anim svg { display: block; width: 100%; height: 100%; }
+.a-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.a-lbl { font: 600 8px var(--body); fill: var(--muted); letter-spacing: .06em; }
+.flow { stroke-dasharray: 6 9; animation: a-flow 1.5s linear infinite; }
+.flow.d2 { animation-delay: -.5s; } .flow.d3 { animation-delay: -1s; }
+@keyframes a-flow { to { stroke-dashoffset: -15; } }
+@keyframes a-pulse { from { opacity: .35; } to { opacity: 1; } }
+@keyframes a-spin { to { transform: rotate(360deg); } }
+@keyframes a-spinr { to { transform: rotate(-360deg); } }
+@keyframes a-slide { to { transform: translateX(-120px); } }
+@keyframes a-bob { 50% { transform: translateY(-3px); } }
+@keyframes a-look { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+/* S-duct */
+.sd-fill { fill: color-mix(in srgb, var(--cfd) 22%, var(--surface)); }
+.sd-wall { stroke: var(--aero); stroke-width: 2.4; }
+.sd-stream { stroke: var(--cfd); stroke-width: 1.7; }
+.sd-act { stroke: var(--cad); stroke-width: 5; animation: a-pulse 1.1s ease-in-out infinite alternate; }
+.sd-act.d2 { animation-delay: -.55s; }
+.sd-aip { stroke: var(--mech); stroke-width: 1.6; stroke-dasharray: 3 3; }
+/* Airfoil */
+.af-stream { stroke: var(--cfd); stroke-width: 1.5; }
+.af-body { fill: color-mix(in srgb, var(--aero) 22%, var(--surface)); stroke: var(--aero); stroke-width: 1.8; stroke-linejoin: round; }
+.af-vec { stroke: var(--fem); stroke-width: 2.6; }
+.af-head { fill: var(--fem); }
+.af-lift { animation: a-bob 1.8s ease-in-out infinite; }
+/* Rover */
+.rv-ground { animation: a-slide 2.4s linear infinite; }
+.rv-soil { fill: color-mix(in srgb, var(--fem) 24%, var(--surface)); stroke: var(--fem); stroke-width: 1.4; }
+.rv-rock { fill: color-mix(in srgb, var(--mech) 55%, var(--surface)); }
+.rv-strut { stroke: var(--aero); stroke-width: 2.2; }
+.rv-shell { fill: color-mix(in srgb, var(--cad) 60%, var(--surface)); stroke: var(--aero); stroke-width: 1.6; }
+.rv-part { fill: color-mix(in srgb, var(--cfd) 35%, var(--surface)); stroke: var(--aero); stroke-width: 1.2; }
+.rv-eye { fill: var(--cfd); }
+.rv-head { transform-box: fill-box; transform-origin: 50% 100%; animation: a-look 3.2s ease-in-out infinite alternate; }
+.rv-wheel { transform-box: view-box; animation: a-spin 1.38s linear infinite; }
+.rv-tire { fill: var(--surface); stroke: var(--aero); stroke-width: 2.4; }
+.rv-spoke { stroke: var(--cfd); stroke-width: 1.4; }
+.rv-hub { fill: var(--aero); }
+/* Wing with strut */
+.tw-s1 { stop-color: var(--fem); } .tw-s2 { stop-color: var(--cad); } .tw-s3 { stop-color: var(--cfd); }
+.tw-wing { fill: url(#tw-grad); stroke: var(--aero); stroke-width: 1.2; }
+.tw-fus { fill: color-mix(in srgb, var(--aero) 16%, var(--surface)); stroke: var(--aero); stroke-width: 1.6; }
+.tw-win { fill: color-mix(in srgb, var(--cfd) 45%, var(--surface)); }
+.tw-strut { stroke: var(--aero); stroke-width: 2; }
+.tw-vec { stroke: var(--mech); stroke-width: 2; }
+.tw-head { fill: var(--mech); }
+.tw-loads { animation: a-bob 2.6s ease-in-out infinite; }
+.tw-ground { stroke: var(--line); stroke-width: 1.5; }
+/* Gears */
+.gr-a { fill: color-mix(in srgb, var(--mech) 48%, var(--surface)); stroke: var(--mech); stroke-width: 1.2; stroke-linejoin: round; }
+.gr-b { fill: color-mix(in srgb, var(--aero) 22%, var(--surface)); stroke: var(--aero); stroke-width: 1.2; stroke-linejoin: round; }
+.gr-hub-a, .gr-hub-b, .gr-hole { fill: var(--surface); }
+.gr-hub-a { stroke: var(--mech); stroke-width: 1.4; } .gr-hub-b, .gr-hole { stroke: var(--aero); stroke-width: 1.2; }
+.gr-key { fill: var(--mech); }
+.gr-rot-a { transform-box: view-box; transform-origin: 88px 60px; animation: a-spin 6s linear infinite; }
+.gr-rot-b { transform-box: view-box; transform-origin: 148px 60px; animation: a-spinr 9s linear infinite; }
+.gr-pitch { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 3 3; opacity: .6; }
+.gr-axis { fill: none; stroke: var(--muted); stroke-width: .8; stroke-dasharray: 9 2 2 2; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .anim * { animation: none !important; } }
+
+
+dialog.lb { border: 0; padding: 0; background: transparent; width: 100%; max-width: min(96vw, 1400px); }
+dialog.lb::backdrop { background: rgba(6, 10, 16, 0.85); }
+.lb-inner { background: #fff; padding: 14px; position: relative; }
+.lb-inner img { width: 100%; max-height: 80vh; object-fit: contain; display: block; }
+.lb-cap { color: #eef2f6; font-size: 0.9rem; margin: 10px 0 0; }
+.lb-close { position: absolute; top: 8px; right: 8px; font: inherit; font-size: 0.85rem; font-weight: 600; background: #111; color: #fff; border: 0; padding: 6px 12px; cursor: pointer; }
+.figbtn { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: zoom-in; }
+.figbtn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.figbtn img { display: block; max-width: 100%; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.email { user-select: all; overflow-wrap: anywhere; }
+.cv-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.cv-row p { margin: 0; }
+button[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <nav class="topnav" aria-label="Sections" data-aria-en="Sections" data-aria-it="Sezioni"><a href="#about"><span data-l="en">About</span><span data-l="it" lang="it">Chi sono</span></a><a href="#projects"><span data-l="en">Projects</span><span data-l="it" lang="it">Progetti</span></a><a href="#profile"><span data-l="en">Education</span><span data-l="it" lang="it">Formazione</span></a><a href="#cv">CV</a><a href="#contact"><span data-l="en">Contact</span><span data-l="it" lang="it">Contatti</span></a></nav>
+  <div class="lang-switch in-bar" role="group" aria-label="Language" data-aria-en="Language" data-aria-it="Lingua"><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="it" lang="it" title="Italiano" aria-pressed="false">IT</button></div>
+</div></header>
+<div class="layout">
+<aside class="side"><div class="side-in">
+  <div class="lang-switch in-side" role="group" aria-label="Language" data-aria-en="Language" data-aria-it="Lingua"><button type="button" data-set-lang="en" lang="en" title="English" aria-pressed="true">EN</button><button type="button" data-set-lang="it" lang="it" title="Italiano" aria-pressed="false">IT</button></div>
+  <img src="img/photo_portrait.jpg" alt="Portrait of Oronzo Bozzi" data-alt-en="Portrait of Oronzo Bozzi" data-alt-it="Ritratto di Oronzo Bozzi">
+  <div><h1>Oronzo Bozzi</h1><p class="role"><span data-l="en">MSc student in Aerospace Engineering</span><span data-l="it" lang="it">Studente magistrale in Ingegneria Aerospaziale</span></p><p class="loc"><span data-l="en">Grumo Appula (Bari), Italy</span><span data-l="it" lang="it">Grumo Appula (Bari), Italia</span></p></div>
+  <div class="email-row"><span class="email">bozzi770@gmail.com</span><button type="button" class="btn copy-btn"><span data-l="en">Copy email</span><span data-l="it" lang="it">Copia email</span></button><span class="copied" aria-live="polite"></span></div>
+  <ul class="chips" aria-label="Areas of interest" data-aria-en="Areas of interest" data-aria-it="Aree di interesse"><li><span data-l="en">Aerospace propulsion</span><span data-l="it" lang="it">Propulsione aerospaziale</span></li><li><span data-l="en">Fluid dynamics</span><span data-l="it" lang="it">Fluidodinamica</span></li><li>CFD</li><li><span data-l="en">FEM analysis</span><span data-l="it" lang="it">Analisi FEM</span></li><li>Python</li></ul>
+</div></aside>
+<main class="main">
+  <section id="about"><h2><span data-l="en">About</span><span data-l="it" lang="it">Chi sono</span></h2><p class="lead"><span data-l="en">I study aerospace engineering at the Università del Salento, after a BSc in mechanical engineering at the Politecnico di Bari. My project work covers the whole chain of a numerical study: geometry, mesh, simulation and a critical reading of the results, in compressible-flow CFD, aerodynamic design and FEM structural analysis.</span><span data-l="it" lang="it">Studio Ingegneria Aerospaziale all&#x27;Università del Salento, dopo la laurea triennale in Ingegneria Meccanica al Politecnico di Bari. Nei miei progetti seguo l&#x27;intera catena di uno studio numerico: geometria, mesh, simulazione e lettura critica dei risultati, nella CFD dei flussi comprimibili, nella progettazione aerodinamica e nell&#x27;analisi strutturale FEM.</span></p></section>
+  <section id="projects"><div class="ph"><h2><span data-l="en">Projects</span><span data-l="it" lang="it">Progetti</span></h2><ul class="legend" aria-label="Colour by discipline" data-aria-en="Colour by discipline" data-aria-it="Colore per disciplina"><li style="--d: var(--cfd)"><span class="dot" aria-hidden="true"></span>CFD</li><li style="--d: var(--aero)"><span class="dot" aria-hidden="true"></span><span data-l="en">Aerodynamics</span><span data-l="it" lang="it">Aerodinamica</span></li><li style="--d: var(--cad)"><span class="dot" aria-hidden="true"></span>CAD</li><li style="--d: var(--fem)"><span class="dot" aria-hidden="true"></span><span data-l="en">Structures (FEM)</span><span data-l="it" lang="it">Strutture (FEM)</span></li><li style="--d: var(--mech)"><span class="dot" aria-hidden="true"></span><span data-l="en">Machine design</span><span data-l="it" lang="it">Progettazione meccanica</span></li></ul></div><ol class="tl"><li id="glider-wing" style="--d: var(--aero)"><span class="when">11/2026</span><article class="card">
+  <div class="card-head"><div><span class="tag"><span class="dot" aria-hidden="true"></span><span data-l="en">Aerodynamics</span><span data-l="it" lang="it">Aerodinamica</span></span>
+  <h3><span data-l="en">Aerodynamic design of a glider wing</span><span data-l="it" lang="it">Progetto aerodinamico dell&#x27;ala di un aliante</span></h3><div class="meta"><span data-l="en">Aerodynamics</span><span data-l="it" lang="it">Aerodinamica</span> · <span data-l="en">Individual project</span><span data-l="it" lang="it">Progetto individuale</span> · Python · SciPy</div></div>
+  <div class="anim"><svg viewBox="0 0 240 120" aria-hidden="true" focusable="false"><path class="a-line af-stream flow" d="M0,22 C60,20 100,12 140,16 S210,28 240,31"/><path class="a-line af-stream flow d2" d="M0,42 C40,42 64,35 96,35 S160,48 240,58"/><path class="a-line af-stream flow d3" d="M0,79 C50,79 80,81 120,83 S200,87 240,91"/><path class="a-line af-stream flow" d="M0,101 C70,101 130,103 170,104 S220,105 240,107"/>
+<g transform="rotate(6 89.5 62)"><path class="af-body" d="M172.0,62.0 L171.8,62.0 L171.2,61.8 L170.1,61.6 L168.7,61.3 L166.9,60.9 L164.7,60.5 L162.1,60.0 L159.2,59.5 L156.0,58.9 L152.5,58.3 L148.7,57.7 L144.6,57.1 L140.4,56.5 L135.9,55.9 L131.4,55.4 L126.7,54.9 L121.9,54.4 L117.1,54.0 L112.2,53.7 L107.5,53.5 L102.7,53.3 L98.1,53.3 L93.6,53.4 L89.3,53.6 L85.2,53.9 L81.3,54.3 L77.7,54.9 L74.5,55.5 L71.6,56.2 L69.0,56.9 L66.8,57.7 L65.0,58.6 L63.6,59.4 L62.7,60.3 L62.1,61.1 L62.0,62.0 L62.3,62.8 L63.0,63.6 L64.1,64.2 L65.6,64.8 L67.5,65.3 L69.7,65.7 L72.3,66.1 L75.3,66.3 L78.5,66.5 L82.0,66.6 L85.8,66.7 L89.7,66.6 L93.9,66.6 L98.3,66.4 L102.8,66.3 L107.4,66.1 L112.2,65.9 L116.9,65.7 L121.7,65.4 L126.4,65.1 L131.1,64.8 L135.7,64.6 L140.1,64.3 L144.4,64.0 L148.4,63.7 L152.2,63.4 L155.8,63.2 L159.0,63.0 L162.0,62.8 L164.6,62.6 L166.8,62.4 L168.7,62.3 L170.1,62.1 L171.2,62.1 L171.8,62.0 L172.0,62.0 Z"/></g>
+<g class="af-lift"><line class="a-line af-vec" x1="89.5" y1="48" x2="89.5" y2="31"/><path class="af-head" d="M85.0,33 L89.5,24 L94.0,33 Z"/></g>
+</svg></div></div>
+  <p class="role"><b><span data-l="en">My role · </span><span data-l="it" lang="it">Il mio ruolo · </span></b><span data-l="en">Individual project: I debugged the two scripts provided, merged them into one code and wrote the technical report in English.</span><span data-l="it" lang="it">Progetto individuale: ho corretto i due script forniti, li ho uniti in un unico codice e ho scritto la relazione tecnica in inglese.</span></p><p><span data-l="en">A Python code that couples a 2D vortex panel method with Prandtl&#x27;s lifting-line theory to size a glider wing for 2943 N of lift at 5000 m. A linear washout, optimised with an aero-structural criterion, lowers the root bending moment and moves stall towards the root.</span><span data-l="it" lang="it">Un codice Python che accoppia un metodo a pannelli di vortici 2D con la teoria della linea portante di Prandtl, per dimensionare l&#x27;ala di un aliante che deve generare 2943 N di portanza a 5000 m. Uno svergolamento lineare, ottimizzato con un criterio aero-strutturale, riduce il momento flettente alla radice e sposta l&#x27;innesco dello stallo verso la radice.</span></p><div class="stats"><div class="stat"><span class="num"><span data-l="en">0.981</span><span data-l="it" lang="it">0,981</span></span><span class="desc"><span data-l="en">Oswald efficiency of the untwisted trapezoidal wing</span><span data-l="it" lang="it">fattore di Oswald dell&#x27;ala trapezoidale non svergolata</span></span></div><div class="stat"><span class="num"><span data-l="en">−10.5%</span><span data-l="it" lang="it">−10,5%</span></span><span class="desc"><span data-l="en">root bending moment with the optimised washout of −3.41°</span><span data-l="it" lang="it">momento flettente alla radice con lo svergolamento ottimale di −3,41°</span></span></div><div class="stat"><span class="num"><span data-l="en">−2.2%</span><span data-l="it" lang="it">−2,2%</span></span><span class="desc"><span data-l="en">aerodynamic efficiency paid for that reduction</span><span data-l="it" lang="it">efficienza aerodinamica persa per ottenere quella riduzione</span></span></div></div><div class="figs"><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 1 · Panel discretisation of the airfoil (200 panels) and pressure-coefficient distribution at 10°." data-cap-it="Fig. 1 · Discretizzazione a pannelli del profilo (200 pannelli) e distribuzione del coefficiente di pressione a 10°." aria-label="Enlarge figure 1" data-aria-en="Enlarge figure 1" data-aria-it="Ingrandisci la figura 1"><img src="img/wing_airfoil.jpg" alt="Panel discretisation of the airfoil (200 panels) and pressure-coefficient distribution at 10°." data-alt-en="Panel discretisation of the airfoil (200 panels) and pressure-coefficient distribution at 10°." data-alt-it="Discretizzazione a pannelli del profilo (200 pannelli) e distribuzione del coefficiente di pressione a 10°."></button><figcaption><b>Fig. 1</b> <span data-l="en">Panel discretisation of the airfoil (200 panels) and pressure-coefficient distribution at 10°.</span><span data-l="it" lang="it">Discretizzazione a pannelli del profilo (200 pannelli) e distribuzione del coefficiente di pressione a 10°.</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 2 · Root bending moment and Oswald efficiency as functions of the washout angle." data-cap-it="Fig. 2 · Momento flettente alla radice e fattore di Oswald in funzione dell&#x27;angolo di svergolamento." aria-label="Enlarge figure 2" data-aria-en="Enlarge figure 2" data-aria-it="Ingrandisci la figura 2"><img src="img/wing_twist.jpg" alt="Root bending moment and Oswald efficiency as functions of the washout angle." data-alt-en="Root bending moment and Oswald efficiency as functions of the washout angle." data-alt-it="Momento flettente alla radice e fattore di Oswald in funzione dell&#x27;angolo di svergolamento."></button><figcaption><b>Fig. 2</b> <span data-l="en">Root bending moment and Oswald efficiency as functions of the washout angle.</span><span data-l="it" lang="it">Momento flettente alla radice e fattore di Oswald in funzione dell&#x27;angolo di svergolamento.</span></figcaption></figure></div></article></li><li id="s-duct" style="--d: var(--cfd)"><span class="when">09/2026</span><article class="card">
+  <div class="card-head"><div><span class="tag"><span class="dot" aria-hidden="true"></span>CFD</span>
+  <h3><span data-l="en">Active flow control in a transonic <span style="white-space:nowrap">S-duct</span></span><span data-l="it" lang="it">Controllo attivo del flusso in un condotto a S transonico</span></h3><div class="meta"><span data-l="en">Aerospace Propulsion</span><span data-l="it" lang="it">Propulsione aerospaziale</span> · <span data-l="en">Group of 3 students</span><span data-l="it" lang="it">Gruppo di 3 studenti</span> · DesignModeler · Fluent Meshing · Fluent 2026 R1</div></div>
+  <div class="anim"><svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<path class="sd-fill" d="M10,21 L72,21 C124,21 116,71 168,71 L214,71 L214,99 L172,99 C124,99 116,49 68,49 L10,49 Z"/><path class="a-line sd-stream flow" d="M10,35 L70,35 C120,35 120,85 170,85 L214,85"/><path class="a-line sd-stream flow d2" d="M10,28 L71,28 C122,28 118,78 169,78 L214,78"/><path class="a-line sd-stream flow d3" d="M10,42 L69,42 C118,42 122,92 171,92 L214,92"/>
+<path class="a-line sd-wall" d="M10,21 L72,21 C124,21 116,71 168,71 L214,71"/><path class="a-line sd-wall" d="M10,49 L68,49 C116,49 124,99 172,99 L214,99"/>
+<path class="a-line sd-act" pathLength="100" stroke-dasharray="7 200" stroke-dashoffset="-27" d="M10,21 L72,21 C124,21 116,71 168,71 L214,71"/>
+<path class="a-line sd-act d2" pathLength="100" stroke-dasharray="7 200" stroke-dashoffset="-61" d="M10,49 L68,49 C116,49 124,99 172,99 L214,99"/>
+<line class="sd-aip" x1="214" y1="64" x2="214" y2="106"/><text class="a-lbl" x="219" y="113">AIP</text>
+</svg></div></div>
+  <p class="role"><b><span data-l="en">My role · </span><span data-l="it" lang="it">Il mio ruolo · </span></b><span data-l="en">I modified the geometry, generated the mesh, ran most of the simulations and interpreted the wall pressure-coefficient (Cp) results.</span><span data-l="it" lang="it">Ho modificato la geometria, generato la mesh, eseguito la maggior parte delle simulazioni e interpretato i risultati sul coefficiente di pressione a parete (Cp).</span></p><p><span data-l="en">Compressible RANS simulations of a transonic S-shaped intake, testing near-wall forcing inspired by plasma (DBD) actuators to recover total pressure at the engine face. Ten forcing settings were compared with the actuators-off case, after validating the wall pressure against experimental data.</span><span data-l="it" lang="it">Simulazioni RANS comprimibili di una presa d&#x27;aria transonica a S, per capire se una forzatura vicino alla parete, ispirata agli attuatori al plasma (DBD), recupera pressione totale all&#x27;ingresso del motore. Dieci livelli di forzatura sono stati confrontati con il caso ad attuatori spenti, dopo aver validato la pressione a parete con i dati sperimentali.</span></p><div class="stats"><div class="stat"><span class="num"><span data-l="en">+0.40 pp</span><span data-l="it" lang="it">+0,40 p.p.</span></span><span class="desc"><span data-l="en">total-pressure recovery at the engine face for the best case, 4000/1700 Pa (σ = 0.952)</span><span data-l="it" lang="it">recupero di pressione totale all&#x27;ingresso del motore nel caso migliore, 4000/1700 Pa (σ = 0,952)</span></span></div><div class="stat"><span class="num"><span data-l="en">1.01 M</span><span data-l="it" lang="it">1,01 M</span></span><span class="desc"><span data-l="en">cells in the production mesh, with mass imbalance below 0.006%</span><span data-l="it" lang="it">celle nella mesh di produzione, con squilibrio di massa sotto lo 0,006%</span></span></div><div class="stat"><span class="num">10</span><span class="desc"><span data-l="en">forcing settings compared against the actuators-off reference</span><span data-l="it" lang="it">livelli di forzatura confrontati con il riferimento ad attuatori spenti</span></span></div></div><div class="figs"><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 3 · Wall pressure coefficient along the duct for all cases: solid lines upper wall, dashed lines lower wall, markers experimental data." data-cap-it="Fig. 3 · Coefficiente di pressione a parete lungo il condotto per tutti i casi: linee continue parete superiore, linee tratteggiate parete inferiore, simboli dati sperimentali." aria-label="Enlarge figure 3" data-aria-en="Enlarge figure 3" data-aria-it="Ingrandisci la figura 3"><img src="img/sduct_cp.jpg" alt="Wall pressure coefficient along the duct for all cases: solid lines upper wall, dashed lines lower wall, markers experimental data." data-alt-en="Wall pressure coefficient along the duct for all cases: solid lines upper wall, dashed lines lower wall, markers experimental data." data-alt-it="Coefficiente di pressione a parete lungo il condotto per tutti i casi: linee continue parete superiore, linee tratteggiate parete inferiore, simboli dati sperimentali."></button><figcaption><b>Fig. 3</b> <span data-l="en">Wall pressure coefficient along the duct for all cases: solid lines upper wall, dashed lines lower wall, markers experimental data.</span><span data-l="it" lang="it">Coefficiente di pressione a parete lungo il condotto per tutti i casi: linee continue parete superiore, linee tratteggiate parete inferiore, simboli dati sperimentali.</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 4 · Velocity magnitude on the duct mid-plane (ANSYS Fluent, student licence)." data-cap-it="Fig. 4 · Modulo della velocità sul piano medio del condotto (ANSYS Fluent, licenza studenti)." aria-label="Enlarge figure 4" data-aria-en="Enlarge figure 4" data-aria-it="Ingrandisci la figura 4"><img src="img/sduct_velocity.jpg" alt="Velocity magnitude on the duct mid-plane (ANSYS Fluent, student licence)." data-alt-en="Velocity magnitude on the duct mid-plane (ANSYS Fluent, student licence)." data-alt-it="Modulo della velocità sul piano medio del condotto (ANSYS Fluent, licenza studenti)."></button><figcaption><b>Fig. 4</b> <span data-l="en">Velocity magnitude on the duct mid-plane (ANSYS Fluent, student licence).</span><span data-l="it" lang="it">Modulo della velocità sul piano medio del condotto (ANSYS Fluent, licenza studenti).</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 5 · Total-pressure ratio at the engine face, 4000/1700 Pa case." data-cap-it="Fig. 5 · Rapporto di pressione totale all&#x27;ingresso del motore, caso 4000/1700 Pa." aria-label="Enlarge figure 5" data-aria-en="Enlarge figure 5" data-aria-it="Ingrandisci la figura 5"><img src="img/sduct_aip.jpg" alt="Total-pressure ratio at the engine face, 4000/1700 Pa case." data-alt-en="Total-pressure ratio at the engine face, 4000/1700 Pa case." data-alt-it="Rapporto di pressione totale all&#x27;ingresso del motore, caso 4000/1700 Pa."></button><figcaption><b>Fig. 5</b> <span data-l="en">Total-pressure ratio at the engine face, 4000/1700 Pa case.</span><span data-l="it" lang="it">Rapporto di pressione totale all&#x27;ingresso del motore, caso 4000/1700 Pa.</span></figcaption></figure></div></article></li><li id="mars-rover" style="--d: var(--cad)"><span class="when">01/2026</span><article class="card">
+  <div class="card-head"><div><span class="tag"><span class="dot" aria-hidden="true"></span>CAD</span>
+  <h3><span data-l="en">Mars rover “Curiosity” concept assembly</span><span data-l="it" lang="it">Assieme concettuale del rover marziano “Curiosity”</span></h3><div class="meta"><span data-l="en">Computer Aided Design for Aerospace Applications</span><span data-l="it" lang="it">Computer Aided Design per applicazioni aerospaziali</span> · <span data-l="en">Group of 4 students</span><span data-l="it" lang="it">Gruppo di 4 studenti</span> · CATIA V5</div></div>
+  <div class="anim"><svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<g class="rv-ground"><path class="rv-soil" d="M0,101 q30,-5 60,0 t60,0 t60,0 t60,0 t60,0 t60,0 L360,120 L0,120 Z"/><circle class="rv-rock" cx="40" cy="104" r="2.3"/><circle class="rv-rock" cx="100" cy="107" r="1.6"/><circle class="rv-rock" cx="160" cy="104" r="2.3"/><circle class="rv-rock" cx="220" cy="107" r="1.6"/><circle class="rv-rock" cx="280" cy="104" r="2.3"/><circle class="rv-rock" cx="340" cy="107" r="1.6"/></g>
+<path class="a-line rv-strut" d="M118,67 L150,89 M118,67 L96,77 M96,77 L74,89 M96,77 L112,89"/>
+<rect class="rv-part" x="49" y="50" width="15" height="11" rx="2" transform="rotate(-18 56 55)"/>
+<rect class="rv-shell" x="62" y="47" width="86" height="21" rx="4"/>
+<line class="a-line rv-strut" x1="136" y1="47" x2="136" y2="26"/>
+<g class="rv-head"><rect class="rv-shell" x="127" y="15" width="19" height="11" rx="2"/><circle class="rv-eye" cx="141" cy="20.5" r="2"/></g>
+<path class="a-line rv-strut" d="M148,55 L163,58 L170,69"/><circle class="rv-part" cx="171" cy="72" r="3.2"/>
+<g class="rv-wheel" style="transform-origin:74px 89px"><circle class="rv-tire" cx="74" cy="89" r="11"/><line class="rv-spoke" x1="82.0" y1="89.0" x2="66.0" y2="89.0"/><line class="rv-spoke" x1="78.0" y1="95.9" x2="70.0" y2="82.1"/><line class="rv-spoke" x1="70.0" y1="95.9" x2="78.0" y2="82.1"/><circle class="rv-hub" cx="74" cy="89" r="2.4"/></g><g class="rv-wheel" style="transform-origin:112px 89px"><circle class="rv-tire" cx="112" cy="89" r="11"/><line class="rv-spoke" x1="120.0" y1="89.0" x2="104.0" y2="89.0"/><line class="rv-spoke" x1="116.0" y1="95.9" x2="108.0" y2="82.1"/><line class="rv-spoke" x1="108.0" y1="95.9" x2="116.0" y2="82.1"/><circle class="rv-hub" cx="112" cy="89" r="2.4"/></g><g class="rv-wheel" style="transform-origin:150px 89px"><circle class="rv-tire" cx="150" cy="89" r="11"/><line class="rv-spoke" x1="158.0" y1="89.0" x2="142.0" y2="89.0"/><line class="rv-spoke" x1="154.0" y1="95.9" x2="146.0" y2="82.1"/><line class="rv-spoke" x1="146.0" y1="95.9" x2="154.0" y2="82.1"/><circle class="rv-hub" cx="150" cy="89" r="2.4"/></g>
+</svg></div></div>
+  <p class="role"><b><span data-l="en">My role · </span><span data-l="it" lang="it">Il mio ruolo · </span></b><span data-l="en">I modelled the rover main body and a shaft, drew the shaft&#x27;s detail drawing and helped integrate the main assembly.</span><span data-l="it" lang="it">Ho modellato il corpo principale del rover e un albero, ho disegnato la tavola di dettaglio dell&#x27;albero e ho aiutato a integrare l&#x27;assieme principale.</span></p><p><span data-l="en">A simplified, parametric CATIA V5 model of NASA&#x27;s Curiosity rover, built by four students from four sub-assemblies, with standard SKF and ISO parts, wheels driven by a Design Table and a complete set of drawings with a bill of materials.</span><span data-l="it" lang="it">Un modello CATIA V5 semplificato e parametrico del rover Curiosity della NASA, costruito da quattro studenti a partire da quattro sottoassiemi, con componenti normalizzati SKF e ISO, ruote comandate da una Design Table e una serie completa di tavole con distinta base.</span></p><div class="stats"><div class="stat"><span class="num">4</span><span class="desc"><span data-l="en">sub-assemblies integrated into one parametric main assembly</span><span data-l="it" lang="it">sottoassiemi integrati in un unico assieme parametrico</span></span></div><div class="stat"><span class="num">44</span><span class="desc"><span data-l="en">items in the bill of materials</span><span data-l="it" lang="it">voci nella distinta base</span></span></div><div class="stat"><span class="num"><span data-l="en">0.01 mm</span><span data-l="it" lang="it">0,01 mm</span></span><span class="desc"><span data-l="en">parallelism and position tolerances on the shaft drawing</span><span data-l="it" lang="it">tolleranze di parallelismo e di posizione sulla tavola dell&#x27;albero</span></span></div></div><div class="figs"><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 6 · Isometric view of the complete assembly (scale 1:10)." data-cap-it="Fig. 6 · Vista isometrica dell&#x27;assieme completo (scala 1:10)." aria-label="Enlarge figure 6" data-aria-en="Enlarge figure 6" data-aria-it="Ingrandisci la figura 6"><img src="img/rover_iso.jpg" alt="Isometric view of the complete assembly (scale 1:10)." data-alt-en="Isometric view of the complete assembly (scale 1:10)." data-alt-it="Vista isometrica dell&#x27;assieme completo (scala 1:10)."></button><figcaption><b>Fig. 6</b> <span data-l="en">Isometric view of the complete assembly (scale 1:10).</span><span data-l="it" lang="it">Vista isometrica dell&#x27;assieme completo (scala 1:10).</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 7 · My detail drawing of the shaft, with geometric tolerances and surface finish." data-cap-it="Fig. 7 · La mia tavola di dettaglio dell&#x27;albero, con tolleranze geometriche e rugosità superficiale." aria-label="Enlarge figure 7" data-aria-en="Enlarge figure 7" data-aria-it="Ingrandisci la figura 7"><img src="img/rover_shaft_drawing.jpg" alt="My detail drawing of the shaft, with geometric tolerances and surface finish." data-alt-en="My detail drawing of the shaft, with geometric tolerances and surface finish." data-alt-it="La mia tavola di dettaglio dell&#x27;albero, con tolleranze geometriche e rugosità superficiale."></button><figcaption><b>Fig. 7</b> <span data-l="en">My detail drawing of the shaft, with geometric tolerances and surface finish.</span><span data-l="it" lang="it">La mia tavola di dettaglio dell&#x27;albero, con tolleranze geometriche e rugosità superficiale.</span></figcaption></figure></div></article></li><li id="bsc-thesis" style="--d: var(--fem)"><span class="when">03/2025</span><article class="card">
+  <div class="card-head"><div><span class="tag"><span class="dot" aria-hidden="true"></span><span data-l="en">Structures (FEM)</span><span data-l="it" lang="it">Strutture (FEM)</span></span>
+  <h3><span data-l="en">Static and fatigue assessment of a general aviation wing</span><span data-l="it" lang="it">Verifica statica e a fatica dell&#x27;ala di un velivolo dell&#x27;aviazione generale</span></h3><div class="meta"><span data-l="en">BSc thesis, Politecnico di Bari</span><span data-l="it" lang="it">Tesi triennale, Politecnico di Bari</span> · Prof. Bartolomeo Trentadue · Autodesk Inventor</div></div>
+  <div class="anim"><svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<defs><linearGradient id="tw-grad" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" class="tw-s1"/><stop offset="0.5" class="tw-s2"/><stop offset="1" class="tw-s3"/></linearGradient></defs>
+<rect class="tw-fus" x="8" y="34" width="30" height="58" rx="9"/>
+<rect class="tw-win" x="15" y="44" width="16" height="10" rx="2"/>
+<line class="a-line tw-strut" x1="36" y1="84" x2="150" y2="46"><animate attributeName="y2" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="46;41.6;46"/></line>
+<path class="tw-wing" d="M38,40 C100,40 170,40 232,40 L232,47 C170,47 100,47 38,47 Z"><animate attributeName="d" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" values="M38,40 C100,40 170,40 232,40 L232,47 C170,47 100,47 38,47 Z;M38,40 C100,39 170,35 232,28 L232,35 C170,42 100,46 38,47 Z;M38,40 C100,40 170,40 232,40 L232,47 C170,47 100,47 38,47 Z"/></path>
+<g class="tw-loads"><line class="a-line tw-vec" x1="82" y1="74" x2="82" y2="60"/><path class="tw-head" d="M78.5,61 L82,54 L85.5,61 Z"/><line class="a-line tw-vec" x1="124" y1="74" x2="124" y2="60"/><path class="tw-head" d="M120.5,61 L124,54 L127.5,61 Z"/><line class="a-line tw-vec" x1="166" y1="74" x2="166" y2="60"/><path class="tw-head" d="M162.5,61 L166,54 L169.5,61 Z"/><line class="a-line tw-vec" x1="208" y1="74" x2="208" y2="60"/><path class="tw-head" d="M204.5,61 L208,54 L211.5,61 Z"/></g>
+<line class="tw-ground" x1="0" y1="112" x2="240" y2="112"/>
+</svg></div></div>
+  <p class="role"><b><span data-l="en">My role · </span><span data-l="it" lang="it">Il mio ruolo · </span></b><span data-l="en">Individual thesis: modelling, FEM analyses and fatigue calculations.</span><span data-l="it" lang="it">Tesi individuale: modellazione, analisi FEM e calcoli a fatica.</span></p><p><span data-l="en">The wing structure of a Cessna 172S, modelled in Autodesk Inventor and verified with static FEM analyses, with and without the strut, followed by a safe-life fatigue check with Palmgren-Miner cumulative damage.</span><span data-l="it" lang="it">La struttura alare di un Cessna 172S, modellata in Autodesk Inventor e verificata con analisi FEM statiche, con e senza montante, seguite da una verifica a fatica safe-life con il danno cumulativo di Palmgren-Miner.</span></p><div class="stats"><div class="stat"><span class="num">−45%</span><span class="desc"><span data-l="en">maximum von Mises stress with the strut (from 21.7 to 11.9 MPa)</span><span data-l="it" lang="it">tensione massima di von Mises con il montante (da 21,7 a 11,9 MPa)</span></span></div><div class="stat"><span class="num">−70%</span><span class="desc"><span data-l="en">tip displacement with the strut (from 6.7 to 2.0 mm)</span><span data-l="it" lang="it">spostamento all&#x27;estremità dell&#x27;ala con il montante (da 6,7 a 2,0 mm)</span></span></div><div class="stat"><span class="num">D &lt; 1</span><span class="desc"><span data-l="en">cumulative fatigue damage for the load spectrum considered</span><span data-l="it" lang="it">danno cumulativo a fatica per lo spettro di carico considerato</span></span></div></div><div class="figs"><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 8 · CAD model of the wing: ribs, spars and skin in Autodesk Inventor." data-cap-it="Fig. 8 · Modello CAD dell&#x27;ala: centine, longheroni e rivestimento in Autodesk Inventor." aria-label="Enlarge figure 8" data-aria-en="Enlarge figure 8" data-aria-it="Ingrandisci la figura 8"><img src="img/thesis_wing_cad.jpg" alt="CAD model of the wing: ribs, spars and skin in Autodesk Inventor." data-alt-en="CAD model of the wing: ribs, spars and skin in Autodesk Inventor." data-alt-it="Modello CAD dell&#x27;ala: centine, longheroni e rivestimento in Autodesk Inventor."></button><figcaption><b>Fig. 8</b> <span data-l="en">CAD model of the wing: ribs, spars and skin in Autodesk Inventor.</span><span data-l="it" lang="it">Modello CAD dell&#x27;ala: centine, longheroni e rivestimento in Autodesk Inventor.</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 9 · Von Mises stress in the internal structure (FEM, Autodesk Inventor)." data-cap-it="Fig. 9 · Tensione di von Mises nella struttura interna (FEM, Autodesk Inventor)." aria-label="Enlarge figure 9" data-aria-en="Enlarge figure 9" data-aria-it="Ingrandisci la figura 9"><img src="img/thesis_fem.jpg" alt="Von Mises stress in the internal structure (FEM, Autodesk Inventor)." data-alt-en="Von Mises stress in the internal structure (FEM, Autodesk Inventor)." data-alt-it="Tensione di von Mises nella struttura interna (FEM, Autodesk Inventor)."></button><figcaption><b>Fig. 9</b> <span data-l="en">Von Mises stress in the internal structure (FEM, Autodesk Inventor).</span><span data-l="it" lang="it">Tensione di von Mises nella struttura interna (FEM, Autodesk Inventor).</span></figcaption></figure></div></article></li><li id="transmission" style="--d: var(--mech)"><span class="when">09/2023 – 10/2023</span><article class="card">
+  <div class="card-head"><div><span class="tag"><span class="dot" aria-hidden="true"></span><span data-l="en">Machine design</span><span data-l="it" lang="it">Progettazione meccanica</span></span>
+  <h3><span data-l="en">Rear transmission of a tracked vehicle</span><span data-l="it" lang="it">Trasmissione posteriore di un veicolo cingolato</span></h3><div class="meta"><span data-l="en">Curricular internship, Politecnico di Bari</span><span data-l="it" lang="it">Tirocinio curricolare, Politecnico di Bari</span> · Prof. Bartolomeo Trentadue · Autodesk Inventor · AutoCAD</div></div>
+  <div class="anim"><svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+<g class="gr-rot-a"><path class="gr-a" d="M106.8,57.0 L115.9,57.5 L115.9,62.5 L106.8,63.0 L105.7,66.8 L113.4,71.8 L110.9,76.1 L102.8,72.0 L100.0,74.8 L104.1,82.9 L99.8,85.4 L94.8,77.7 L91.0,78.8 L90.5,87.9 L85.5,87.9 L85.0,78.8 L81.2,77.7 L76.2,85.4 L71.9,82.9 L76.0,74.8 L73.2,72.0 L65.1,76.1 L62.6,71.8 L70.3,66.8 L69.2,63.0 L60.1,62.5 L60.1,57.5 L69.2,57.0 L70.3,53.2 L62.6,48.2 L65.1,43.9 L73.2,48.0 L76.0,45.2 L71.9,37.1 L76.2,34.6 L81.2,42.3 L85.0,41.2 L85.5,32.1 L90.5,32.1 L91.0,41.2 L94.8,42.3 L99.8,34.6 L104.1,37.1 L100.0,45.2 L102.8,48.0 L110.9,43.9 L113.4,48.2 L105.7,53.2 Z"/><circle class="gr-hub-a" cx="88" cy="60" r="7"/><rect class="gr-key" x="86.2" y="51" width="3.6" height="4"/></g>
+<g class="gr-rot-b"><path class="gr-b" d="M178.9,62.2 L187.7,64.6 L186.9,69.3 L177.8,68.5 L176.3,72.6 L183.8,77.9 L181.4,82.0 L173.1,78.2 L170.3,81.5 L175.5,89.1 L171.8,92.1 L165.3,85.7 L161.6,87.9 L163.9,96.7 L159.4,98.3 L155.5,90.1 L151.2,90.8 L150.4,99.9 L145.6,99.9 L144.8,90.8 L140.5,90.1 L136.6,98.3 L132.1,96.7 L134.4,87.9 L130.7,85.7 L124.2,92.1 L120.5,89.1 L125.7,81.5 L122.9,78.2 L114.6,82.0 L112.2,77.9 L119.7,72.6 L118.2,68.5 L109.1,69.3 L108.3,64.6 L117.1,62.2 L117.1,57.8 L108.3,55.4 L109.1,50.7 L118.2,51.5 L119.7,47.4 L112.2,42.1 L114.6,38.0 L122.9,41.8 L125.7,38.5 L120.5,30.9 L124.2,27.9 L130.7,34.3 L134.4,32.1 L132.1,23.3 L136.6,21.7 L140.5,29.9 L144.8,29.2 L145.6,20.1 L150.4,20.1 L151.2,29.2 L155.5,29.9 L159.4,21.7 L163.9,23.3 L161.6,32.1 L165.3,34.3 L171.8,27.9 L175.5,30.9 L170.3,38.5 L173.1,41.8 L181.4,38.0 L183.8,42.1 L176.3,47.4 L177.8,51.5 L186.9,50.7 L187.7,55.4 L178.9,57.8 Z"/><circle class="gr-hole" cx="168.0" cy="66.5" r="4.6"/><circle class="gr-hole" cx="148.0" cy="81.0" r="4.6"/><circle class="gr-hole" cx="128.0" cy="66.5" r="4.6"/><circle class="gr-hole" cx="135.7" cy="43.0" r="4.6"/><circle class="gr-hole" cx="160.3" cy="43.0" r="4.6"/><circle class="gr-hub-b" cx="148" cy="60" r="8.5"/></g>
+<circle class="gr-pitch" cx="88" cy="60" r="24"/><circle class="gr-pitch" cx="148" cy="60" r="36"/>
+<path class="gr-axis" d="M48,60 L200,60 M88,24 L88,96 M148,14 L148,106"/>
+</svg></div></div>
+  <p class="role"><b><span data-l="en">My role · </span><span data-l="it" lang="it">Il mio ruolo · </span></b><span data-l="en">One-month internship: calculations, drawings, 3D model and FEM analysis.</span><span data-l="it" lang="it">Tirocinio di un mese: calcoli, disegni, modello 3D e analisi FEM.</span></p><p><span data-l="en">During a one-month internship I sized the shafts of a tracked-vehicle rear transmission from power and speed, selected bearings and fasteners, drew the assembly in AutoCAD and checked the input shaft with an FEM analysis in Inventor.</span><span data-l="it" lang="it">Durante un tirocinio di un mese ho dimensionato gli alberi della trasmissione posteriore di un veicolo cingolato a partire da potenza e numero di giri, ho scelto cuscinetti e organi di collegamento, ho disegnato l&#x27;assieme in AutoCAD e ho verificato l&#x27;albero d&#x27;ingresso con un&#x27;analisi FEM in Inventor.</span></p><div class="figs"><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 10 · 2D assembly drawing of the transmission (AutoCAD)." data-cap-it="Fig. 10 · Disegno d&#x27;assieme 2D della trasmissione (AutoCAD)." aria-label="Enlarge figure 10" data-aria-en="Enlarge figure 10" data-aria-it="Ingrandisci la figura 10"><img src="img/intern_assembly.jpg" alt="2D assembly drawing of the transmission (AutoCAD)." data-alt-en="2D assembly drawing of the transmission (AutoCAD)." data-alt-it="Disegno d&#x27;assieme 2D della trasmissione (AutoCAD)."></button><figcaption><b>Fig. 10</b> <span data-l="en">2D assembly drawing of the transmission (AutoCAD).</span><span data-l="it" lang="it">Disegno d&#x27;assieme 2D della trasmissione (AutoCAD).</span></figcaption></figure><figure class="fg"><button type="button" class="figbtn" data-cap-en="Fig. 11 · Input shaft with its integral gear: FEM mesh, constraints and loads (Autodesk Inventor)." data-cap-it="Fig. 11 · Albero d&#x27;ingresso con la ruota dentata integrale: mesh FEM, vincoli e carichi (Autodesk Inventor)." aria-label="Enlarge figure 11" data-aria-en="Enlarge figure 11" data-aria-it="Ingrandisci la figura 11"><img src="img/intern_mesh.jpg" alt="Input shaft with its integral gear: FEM mesh, constraints and loads (Autodesk Inventor)." data-alt-en="Input shaft with its integral gear: FEM mesh, constraints and loads (Autodesk Inventor)." data-alt-it="Albero d&#x27;ingresso con la ruota dentata integrale: mesh FEM, vincoli e carichi (Autodesk Inventor)."></button><figcaption><b>Fig. 11</b> <span data-l="en">Input shaft with its integral gear: FEM mesh, constraints and loads (Autodesk Inventor).</span><span data-l="it" lang="it">Albero d&#x27;ingresso con la ruota dentata integrale: mesh FEM, vincoli e carichi (Autodesk Inventor).</span></figcaption></figure></div></article></li></ol></section>
+  <section id="profile"><h2><span data-l="en">Education and skills</span><span data-l="it" lang="it">Formazione e competenze</span></h2><div class="two">
+    <div class="panel"><h3><span data-l="en">Education</span><span data-l="it" lang="it">Formazione</span></h3><ol class="edu"><li><span class="when"><span data-l="en">2025 – present</span><span data-l="it" lang="it">2025 – in corso</span></span><span class="t"><span data-l="en">MSc in Aerospace Engineering, Aeronautics Design track</span><span data-l="it" lang="it">Laurea Magistrale in Ingegneria Aerospaziale, percorso Aeronautics Design</span></span><span class="w">Università del Salento, Lecce · <span data-l="en">Programme taught in English · expected graduation 03/2028</span><span data-l="it" lang="it">Corso tenuto in inglese · laurea prevista a 03/2028</span></span></li><li><span class="when">2020 – 2025</span><span class="t"><span data-l="en">BSc in Mechanical Engineering</span><span data-l="it" lang="it">Laurea Triennale in Ingegneria Meccanica</span></span><span class="w">Politecnico di Bari · <span data-l="en">Thesis: static design and FEM-based fatigue assessment of a general aviation wing</span><span data-l="it" lang="it">Tesi: progettazione statica e verifica a fatica con FEM dell&#x27;ala di un velivolo dell&#x27;aviazione generale</span></span></li><li><span class="when">2015 – 2020</span><span class="t"><span data-l="en">Scientific high-school diploma</span><span data-l="it" lang="it">Diploma di liceo scientifico</span></span><span class="w">Liceo Scientifico “Enrico Fermi”, Bari · <span data-l="en">Final mark 100/100</span><span data-l="it" lang="it">Voto finale 100/100</span></span></li></ol></div>
+    <div class="panel"><h3><span data-l="en">Languages</span><span data-l="it" lang="it">Lingue</span></h3><div class="kv"><div><span class="k"><span data-l="en">Italian</span><span data-l="it" lang="it">Italiano</span></span><span class="v"><span data-l="en">Mother tongue</span><span data-l="it" lang="it">Madrelingua</span></span></div><div><span class="k"><span data-l="en">English</span><span data-l="it" lang="it">Inglese</span></span><span class="v"><span data-l="en">B2 · Cambridge English: First (FCE), 2019 · MSc taught in English</span><span data-l="it" lang="it">B2 · Cambridge English: First (FCE), 2019 · Laurea magistrale in inglese</span></span></div><div><span class="k"><span data-l="en">French</span><span data-l="it" lang="it">Francese</span></span><span class="v">A2</span></div></div></div>
+    <div class="panel" style="grid-column:1/-1"><h3><span data-l="en">Tools and methods</span><span data-l="it" lang="it">Strumenti e metodi</span></h3><div class="kv"><div><span class="k">CFD</span><span class="v"><span data-l="en">ANSYS Workbench / Fluent: DesignModeler geometry, Fluent Meshing (Poly-Hexcore), steady compressible RANS, UDF boundary conditions</span><span data-l="it" lang="it">ANSYS Workbench / Fluent: geometria in DesignModeler, Fluent Meshing (Poly-Hexcore), simulazioni RANS stazionarie comprimibili, condizioni al contorno con UDF</span></span></div><div><span class="k">FEM</span><span class="v"><span data-l="en">Autodesk Inventor stress analysis: static analyses of a wing structure and a transmission shaft</span><span data-l="it" lang="it">Analisi delle tensioni in Autodesk Inventor: analisi statiche della struttura di un&#x27;ala e di un albero di trasmissione</span></span></div><div><span class="k">CAD</span><span class="v"><span data-l="en">CATIA V5 (Part Design, Generative Shape Design, Assembly Design, Drafting with GD&amp;T); Autodesk Inventor; AutoCAD</span><span data-l="it" lang="it">CATIA V5 (Part Design, Generative Shape Design, Assembly Design, Drafting con GD&amp;T); Autodesk Inventor; AutoCAD</span></span></div><div><span class="k"><span data-l="en">Programming</span><span data-l="it" lang="it">Programmazione</span></span><span class="v"><span data-l="en">Python (NumPy, SciPy, Matplotlib) for numerical methods; MATLAB at a basic level</span><span data-l="it" lang="it">Python (NumPy, SciPy, Matplotlib) per i metodi numerici; MATLAB a livello base</span></span></div><div><span class="k">Office</span><span class="v"><span data-l="en">Microsoft Excel, Word and PowerPoint</span><span data-l="it" lang="it">Microsoft Excel, Word e PowerPoint</span></span></div></div></div></div></section>
+  <section id="cv"><h2>Curriculum vitae</h2><div class="cv-row"><p><span data-l="en">A PDF version of my CV will be available here.</span><span data-l="it" lang="it">Qui sarà disponibile la versione PDF del mio CV.</span></p><button type="button" class="btn" disabled><span data-l="en">Download CV (PDF)</span><span data-l="it" lang="it">Scarica il CV (PDF)</span></button></div></section>
+  <section id="contact"><h2><span data-l="en">Contact</span><span data-l="it" lang="it">Contatti</span></h2><div class="contact-grid">
+    <div class="panel"><h3>Email</h3><div class="email-row"><span class="email">bozzi770@gmail.com</span><button type="button" class="btn copy-btn"><span data-l="en">Copy email</span><span data-l="it" lang="it">Copia email</span></button><span class="copied" aria-live="polite"></span></div></div>
+    <div class="panel"><h3><span data-l="en">Location</span><span data-l="it" lang="it">Località</span></h3><p><span data-l="en">Grumo Appula (Bari), Italy</span><span data-l="it" lang="it">Grumo Appula (Bari), Italia</span></p></div></div></section>
+  <footer class="foot"><span data-l="en">© 2026 Oronzo Bozzi · Figures from my course reports, drawings and BSc thesis.</span><span data-l="it" lang="it">© 2026 Oronzo Bozzi · Figure tratte dalle mie relazioni d&#x27;esame, dalle tavole e dalla tesi triennale.</span></footer>
+</main></div>
+<dialog class="lb" id="lightbox" aria-label="Enlarged figure" data-aria-en="Enlarged figure" data-aria-it="Figura ingrandita">
+  <div class="lb-inner"><button type="button" class="lb-close" id="lb-close"><span data-l="en">Close</span><span data-l="it" lang="it">Chiudi</span></button><img id="lb-img" alt=""></div>
+  <p class="lb-cap" id="lb-cap"></p>
+</dialog><script>
+(function () {
+  var root = document.documentElement;
+  var MSG = { en: { copied: 'Copied.', sel: 'Selected: press Ctrl+C or Cmd+C.' }, it: { copied: 'Copiato.', sel: 'Selezionato: premi Ctrl+C o Cmd+C.' } };
+  function lang() { return root.getAttribute('data-lang') === 'it' ? 'it' : 'en'; }
+
+  /* Language: every text is in the page twice; one attribute on <html> decides which one CSS shows. */
+  function setLang(l, save) {
+    root.setAttribute('data-lang', l); root.setAttribute('lang', l);
+    document.querySelectorAll('[data-alt-en]').forEach(function (el) { el.setAttribute('alt', el.getAttribute('data-alt-' + l)); });
+    document.querySelectorAll('[data-aria-en]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-aria-' + l)); });
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
+    document.querySelectorAll('.copied').forEach(function (n) { n.textContent = ''; });
+    if (save) { try { localStorage.setItem('portfolio-lang', l); } catch (err) {} }
+  }
+  var start = 'en', nav = (navigator.language || '').toLowerCase();
+  try { var saved = localStorage.getItem('portfolio-lang'); if (saved === 'it' || saved === 'en') start = saved; else if (nav.indexOf('it') === 0) start = 'it'; }
+  catch (err) { if (nav.indexOf('it') === 0) start = 'it'; }
+  setLang(start, false);
+  document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang'), true); }); });
+
+  /* Reduced motion: CSS stops the CSS animations; SMIL (the bending wing) has to be paused here. */
+  try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.anim svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); }); } } catch (err) {}
+
+  /* Top bar: highlight the section being read. */
+  var bar = document.querySelector('.topnav'), links = [].slice.call(bar.querySelectorAll('a'));
+  var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  function reveal(a) {
+    if (bar.scrollWidth <= bar.clientWidth) return;
+    var l = a.offsetLeft, r = l + a.offsetWidth;
+    if (l < bar.scrollLeft) bar.scrollLeft = l - 8; else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 8;
+  }
+  function setActive(cur) {
+    links.forEach(function (a, i) { if (i === cur) { if (a.getAttribute('aria-current') !== 'true') { a.setAttribute('aria-current', 'true'); reveal(a); } } else a.removeAttribute('aria-current'); });
+  }
+  /* A section is "being read" once its top passes a line a little below the bar; at the very bottom, the last one. */
+  function spy() {
+    var y = window.scrollY || window.pageYOffset, h = window.innerHeight, barB = document.querySelector('.topbar').getBoundingClientRect().bottom;
+    var line = barB + Math.min(140, (h - barB) * 0.3), cur = -1;
+    secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= line) cur = i; });
+    if (y > 0 && y + h >= document.documentElement.scrollHeight - 4) cur = secs.length - 1;
+    setActive(cur);
+  }
+  /* After a click the clicked item stays lit until the scroll it started has finished (short sections near the end
+     cannot reach the top of the screen, so the position alone would point at the wrong one). */
+  var locked = false, idle = null, ticking = false;
+  function release() { clearTimeout(idle); idle = setTimeout(function () { locked = false; }, 200); }
+  links.forEach(function (a, i) { a.addEventListener('click', function () { locked = true; setActive(i); release(); }); });
+  window.addEventListener('scroll', function () {
+    if (locked) { release(); return; }
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; spy(); }); }
+  }, { passive: true });
+  window.addEventListener('resize', function () { if (!locked) spy(); }); spy();
+
+  /* Figure lightbox, caption in the current language */
+  var dlg = document.getElementById('lightbox'), big = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  document.querySelectorAll('.figbtn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var img = b.querySelector('img'); big.src = img.currentSrc || img.src; big.alt = img.getAttribute('alt') || '';
+      cap.textContent = b.getAttribute('data-cap-' + lang());
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    });
+  });
+  function closeLb() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  document.getElementById('lb-close').addEventListener('click', closeLb);
+  dlg.addEventListener('click', function (ev) { if (ev.target === dlg) closeLb(); });
+
+  /* Copy-email buttons (sidebar and contact section) */
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    var row = btn.closest('.email-row'), addr = row.querySelector('.email'), note = row.querySelector('.copied');
+    btn.addEventListener('click', function () {
+      var text = addr.textContent.trim();
+      function fallback() { var r = document.createRange(); r.selectNodeContents(addr); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); note.textContent = MSG[lang()].sel; }
+      try { navigator.clipboard.writeText(text).then(function () { note.textContent = MSG[lang()].copied; }, fallback); } catch (err) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
